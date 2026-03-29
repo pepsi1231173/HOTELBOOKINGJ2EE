@@ -1,0 +1,49 @@
+﻿<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Câu hỏi thường gặp | CCT Hotels Company</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}" />
+    <link rel="stylesheet" th:href="@{/fontawesome/css/all.min.css}" />
+    <link rel="stylesheet" th:href="@{/css/booking-modern.css}" />
+  </head>
+  <body class="app-page">
+    <th:block
+      th:replace="~{fragments/layout :: siteHeader('faq', 'light')}"
+    ></th:block>
+
+    <main class="container py-4">
+      <section class="page-head-card mb-3">
+        <h2 class="mb-1">Câu hỏi thường gặp</h2>
+        <p class="text-muted mb-0">
+          Tổng hợp các vấn đề thường gặp khi tìm phòng, đặt phòng và sử dụng
+          voucher.
+        </p>
+      </section>
+
+      <div class="card">
+        <div class="card-body">
+          <p>
+            <strong>Làm sao đặt phòng theo giờ?</strong><br />Chọn kiểu thuê
+            "Theo giờ" tại trang Đặt phòng và nhập khoảng thời gian.
+          </p>
+          <p>
+            <strong>Voucher được áp dụng khi nào?</strong><br />Voucher hợp lệ
+            sẽ được hệ thống trừ tự động khi tạo booking.
+          </p>
+          <p class="mb-0">
+            <strong>Tôi có thể xem lại booking đã tạo ở đâu?</strong><br />Xem
+            tại mục "Đơn của tôi" sau khi đăng nhập.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <th:block th:replace="~{fragments/layout :: siteFooter}"></th:block>
+    <script th:src="@{/js/bootstrap.min.js}"></script>
+  </body>
+</html>
+
+
+

@@ -1,0 +1,39 @@
+﻿<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shop | CCT Hotels Company</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}" />
+    <link rel="stylesheet" th:href="@{/fontawesome/css/all.min.css}" />
+    <link rel="stylesheet" th:href="@{/css/booking-modern.css}" />
+  </head>
+  <body class="app-page">
+    <th:block
+      th:replace="~{fragments/layout :: siteHeader('shop', 'light')}"
+    ></th:block>
+
+    <main class="container py-4">
+      <section class="page-head-card mb-3">
+        <h2 class="mb-1">Shop ưu đãi</h2>
+        <p class="text-muted mb-0">
+          Tổng hợp gói dịch vụ và ưu đãi kèm theo phòng theo từng giai đoạn.
+        </p>
+      </section>
+      <div class="card">
+        <div class="card-body">
+          <p class="mb-0">
+            Nội dung Shop đang được đồng bộ với hệ thống booking. Bạn có thể
+            tiếp tục đặt phòng ngay tại trang Đặt phòng.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <th:block th:replace="~{fragments/layout :: siteFooter}"></th:block>
+    <script th:src="@{/js/bootstrap.min.js}"></script>
+  </body>
+</html>
+
+
+

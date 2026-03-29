@@ -1,0 +1,234 @@
+﻿<!doctype html>
+<html
+  lang="vi"
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.w3.org/1999/xhtml"
+>
+  <body>
+    <th:block th:fragment="siteHeader(activePage, variant)">
+      <nav
+        th:class="'navbar navbar-expand-lg sticky-top brand-header ' + (${variant} == 'dark' ? 'brand-header--dark navbar-dark' : 'brand-header--light navbar-light')"
+      >
+        <div class="container brand-header__inner">
+          <a class="navbar-brand brand-logo" th:href="@{/}">
+            <span class="brand-mark">CCT</span>
+            <span class="brand-copy">
+              <span class="brand-name">CCT Hotels Company</span>
+              <span class="brand-tagline">Luxury Travel Experience</span>
+            </span>
+          </a>
+
+          <button
+            class="navbar-toggler brand-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNav"
+            aria-controls="mainNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav mx-lg-auto align-items-lg-center brand-menu">
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  th:classappend="${activePage == 'home'} ? ' active'"
+                  th:href="@{/}"
+                  >Home</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  th:classappend="${activePage == 'booking'} ? ' active'"
+                  th:href="@{/room}"
+                  >Rooms</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  th:classappend="${activePage == 'services'} ? ' active'"
+                  th:href="@{/services}"
+                  >Services</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  th:classappend="${activePage == 'blog'} ? ' active'"
+                  th:href="@{/blog}"
+                  >Blog</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  th:classappend="${activePage == 'contact'} ? ' active'"
+                  th:href="@{/contact}"
+                  >Contact</a
+                >
+              </li>
+              <li class="nav-item" sec:authorize="isAuthenticated()">
+                <a
+                  class="nav-link"
+                  th:classappend="${activePage == 'my-account'} ? ' active'"
+                  th:href="@{/my-account}"
+                  >Profile</a
+                >
+              </li>
+              <li class="nav-item" sec:authorize="isAuthenticated()">
+                <a
+                  class="nav-link"
+                  th:classappend="${activePage == 'my-bookings'} ? ' active'"
+                  th:href="@{/my-bookings}"
+                  >My Bookings</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  th:classappend="${activePage == 'chatbot'} ? ' active'"
+                  th:href="@{/chatbot}"
+                  >Chatbot AI</a
+                >
+              </li>
+              <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                <a
+                  class="nav-link"
+                  th:classappend="${activePage == 'admin'} ? ' active'"
+                  th:href="@{/admin/manage}"
+                  >Admin</a
+                >
+              </li>
+              <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                <a class="nav-link" th:href="@{/admin/bookings}">Approve Deposits</a>
+              </li>
+              <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                <a
+                  class="nav-link"
+                  th:classappend="${activePage == 'users'} ? ' active'"
+                  th:href="@{/users}"
+                  >Users</a
+                >
+              </li>
+            </ul>
+
+            <div class="brand-actions" sec:authorize="isAnonymous()">
+              <a class="btn btn-sm btn-brand btn-brand-outline" th:href="@{/login}"
+                >Login</a
+              >
+              <a class="btn btn-sm btn-brand" th:href="@{/register}">Register</a>
+            </div>
+
+            <div class="brand-actions" sec:authorize="isAuthenticated()">
+              <form th:action="@{/logout}" method="post" class="d-inline">
+                <input
+                  type="hidden"
+                  th:name="${_csrf.parameterName}"
+                  th:value="${_csrf.token}"
+                />
+                <button type="submit" class="btn btn-sm btn-brand btn-brand-outline">
+                  Logout
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </th:block>
+
+    <th:block th:fragment="siteFooter">
+      <footer class="site-footer">
+        <div class="container">
+          <div class="row g-4">
+            <div class="col-lg-5">
+              <h3>CCT Hotels Company</h3>
+              <p>
+                Nền tảng đặt phòng hiện đại với trải nghiệm liền mạch, giao diện cao cấp
+                và vận hành chuẩn cho cả khách hàng lẫn quản trị viên.
+              </p>
+              <div class="social-links">
+                <a href="#" aria-label="Facebook"
+                  ><i class="fab fa-facebook-f"></i
+                ></a>
+                <a href="#" aria-label="Instagram"
+                  ><i class="fab fa-instagram"></i
+                ></a>
+                <a href="#" aria-label="Youtube"
+                  ><i class="fab fa-youtube"></i
+                ></a>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+              <h4>Điều hướng nhanh</h4>
+              <ul class="footer-links">
+                <li><a th:href="@{/}">Trang chủ</a></li>
+                <li><a th:href="@{/room}">Đặt phòng</a></li>
+                <li><a th:href="@{/blog}">Blog</a></li>
+                <li><a th:href="@{/contact}">Liên hệ</a></li>
+              </ul>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+              <h4>Thông tin liên hệ</h4>
+              <ul class="footer-info">
+                <li>
+                  <i class="fa-solid fa-location-dot"></i> 123 Nguyen Hue, Da Nang
+                </li>
+                <li><i class="fa-solid fa-phone"></i> 0900 123 456</li>
+                <li>
+                  <i class="fa-solid fa-envelope"></i> support@ccthotels.vn
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <span>© 2026 CCT Hotels Company. All rights reserved.</span>
+          </div>
+        </div>
+      </footer>
+
+      <script>
+        (function () {
+          document.body.classList.add("page-enter");
+          window.requestAnimationFrame(function () {
+            document.body.classList.add("page-enter-active");
+          });
+
+          var targets = document.querySelectorAll(
+            ".card, .branch-card, .feature-item, .module-card, .page-head-card, .mini-stat, .filter-panel"
+          );
+
+          if (!window.IntersectionObserver) {
+            return;
+          }
+
+          var observer = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("reveal-in");
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12 }
+          );
+
+          targets.forEach(function (el, index) {
+            el.classList.add("reveal-item");
+            el.style.transitionDelay = Math.min(index * 45, 360) + "ms";
+            observer.observe(el);
+          });
+        })();
+      </script>
+    </th:block>
+  </body>
+</html>
+

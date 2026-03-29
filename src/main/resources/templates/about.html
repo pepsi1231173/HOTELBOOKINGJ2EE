@@ -1,0 +1,43 @@
+﻿<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Giới thiệu | CCT Hotels Company</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}" />
+    <link rel="stylesheet" th:href="@{/fontawesome/css/all.min.css}" />
+    <link rel="stylesheet" th:href="@{/css/booking-modern.css}" />
+  </head>
+  <body class="app-page">
+    <th:block
+      th:replace="~{fragments/layout :: siteHeader('about', 'light')}"
+    ></th:block>
+
+    <main class="container py-4">
+      <section class="page-head-card mb-3">
+        <h2 class="mb-1">Giới thiệu CCT Hotels Company</h2>
+        <p class="text-muted mb-0">
+          Thông tin tổng quan về hệ thống và định hướng phát triển dịch vụ.
+        </p>
+      </section>
+
+      <section class="card">
+        <div class="card-body">
+          <p>
+            CCT Hotels Company là hệ thống đặt phòng kết hợp tìm kiếm nhanh, giá linh
+            hoạt theo giờ/ngày, và quản lý booking theo tài khoản. Giao diện mới
+            đã được đồng bộ để điều hướng nhất quán giữa các phân hệ khách hàng
+            và quản trị.
+          </p>
+          <a class="btn btn-brand" th:href="@{/room}">Bắt đầu đặt phòng</a>
+        </div>
+      </section>
+    </main>
+
+    <th:block th:replace="~{fragments/layout :: siteFooter}"></th:block>
+    <script th:src="@{/js/bootstrap.min.js}"></script>
+  </body>
+</html>
+
+
+
